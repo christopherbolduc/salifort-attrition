@@ -9,7 +9,7 @@ Unexpected employee turnover disrupts delivery, increases hiring costs, and erod
 - Translated scores into **risk tiers** to align outreach volume with HR capacity.
 
 ## Impact
-- **Policy performance (Test, confirmation only):** Precision **0.981**, Recall **0.899**, Accuracy **0.980** (τ≈0.912).
+- **Policy performance (Test, confirmation only):** Precision **0.981**, Recall **0.899**, Accuracy **0.980** (τ≈0.928).
 - **Outreach volume:** ~**15%** of employees flagged under the policy; manageable for targeted 1:1s and stay-interviews.
 - **Misses avoided:** ~**9 out of 10** likely leavers are caught before they exit.
 - **Champion vs. challenger:** XGBoost deployed; Random Forest retained as a monitored challenger.

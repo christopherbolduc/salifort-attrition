@@ -26,7 +26,7 @@ Build a practical, explainable attrition model for Salifort Motors and set an **
 
 - **Champion selection rule:** Select the model with the highest cross-validated Average Precision (CV-AP) across folds. (If statistically tied, break ties by calibration / decision quality; not needed here.)
 - **Champion by CV-AP:** XGBoost (see notebooks for fold-wise CV-AP).  
-- **Operating threshold (frozen on validation):** τ ≈ 0.912 for XGBoost, chosen to satisfy a ~0.90 recall target on the validation set. We pick the highest threshold that still meets the target to minimize outreach volume. No test-set tuning.
+- **Operating threshold (frozen on validation):** τ ≈ 0.928 for XGBoost, chosen to satisfy a ~0.90 recall target on the validation set. We pick the highest threshold that still meets the target to minimize outreach volume. No test-set tuning.
 - **Flag rate at frozen τ:** ~15% of employees flagged "at risk" (capacity-aware outreach).
 
 ## Model Card (Key Metrics)
@@ -40,7 +40,7 @@ Build a practical, explainable attrition model for Salifort Motors and set an **
 | Random Forest       | Validation            | 0.982    | 0.986     | 0.902  | 0.942 | 0.985   | 0.969  |
 | Random Forest       | Test (frozen τ=0.883) | 0.979    | 0.978     | 0.892  | 0.933 | 0.981   | 0.959  |
 | XGBoost             | Validation            | 0.982    | 0.986     | 0.902  | 0.942 | 0.986   | 0.966  |
-| XGBoost             | Test (frozen τ=0.912) | 0.980    | 0.981     | 0.899  | 0.938 | 0.983   | 0.963  |
+| XGBoost             | Test (frozen τ=0.928) | 0.980    | 0.981     | 0.899  | 0.938 | 0.983   | 0.963  |
 
 > **Notes**
 > - **AUC metrics (ROC/PR)** are threshold-independent and are reported for context but not used to select the champion or set the operating point.
@@ -81,9 +81,9 @@ We combine **global importance** from the champion XGBoost model with SHAP to va
 
 
 #### Precision–Recall Curve with Policy Point
-<img src="visuals/prec_rec_curve.png" alt="Precision–Recall curve with the frozen operating point (τ≈0.912) annotated">
+<img src="visuals/prec_rec_curve.png" alt="Precision–Recall curve with the frozen operating point (τ≈0.928) annotated">
 
-*At τ≈0.912, hit recall with ~15% flagged; adjust τ to match capacity.*
+*At τ≈0.928, hit recall with ~15% flagged; adjust τ to match capacity.*
 
 #### Risk Tiers Distribution (Policy Cut-Points)
 <img src="visuals/risk_tiers_bar.png" alt="Bar chart showing employee share by risk tiers derived from the validation-picked cut-points">
@@ -201,7 +201,7 @@ salifort-attrition/
 
 ## Conclusion
 
-- **Champion**: XGBoost with τ = 0.912 (frozen on validation). Test: Recall 0.899, Precision 0.981, Accuracy 0.980, F1 0.938; ROC-AUC 0.983, PR-AUC 0.963; ~15% flag rate.
+- **Champion**: XGBoost with τ = 0.928 (frozen on validation). Test: Recall 0.899, Precision 0.981, Accuracy 0.980, F1 0.938; ROC-AUC 0.983, PR-AUC 0.963; ~15% flag rate.
 - **Business impact**: High recall with manageable outreach volume; thresholding lets HR trade recall vs. workload while keeping decision quality strong.
 - **Drivers**: Low satisfaction, mid-tenure peak, and extremes in average monthly hours elevate risk; higher salary and recent promotion are protective.
 - **Feature scope**: Adding number_project to hours gave ~+0.0025 AP on validation with no recall gain; below the 0.005 materiality bar, so the simpler base features are retained.
