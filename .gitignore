@@ -1,0 +1,59 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Python bytecode/cache
+__pycache__/
+*.py[cod]
+*.so
+
+# Environments
+.venv/
+venv/
+env/
+.env
+.env.*
+.python-version
+.conda/
+
+# Packaging / build
+build/
+dist/
+*.egg-info/
+.egg/
+.eggs/
+pip-wheel-metadata/
+
+# Testing / coverage
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.pytype/
+.nox/
+.tox/
+.hypothesis/
+.cache/
+.coverage
+.coverage.*
+htmlcov/
+
+# Jupyter
+.ipynb_checkpoints/
+*.ipynb_checkpoints
+
+# IDE / Editors
+.vscode/
+.idea/
+*.code-workspace
+
+# Logs / temp
+logs/
+tmp/
+temp/
+*.log
+
+# Project data and artifacts
+data/
+models/
+output/
+
